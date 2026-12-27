@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>The Impossible Game</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  @font-face { font-family: akashi; src: url(assets/akashi.ttf); }
+</style>
+<canvas aria-label="The Impossible Game. Space or tap to jump, X flag, C delete flag, P pause."></canvas>
+<script type="module">
+  import('./main.js').catch(error => {
+    console.error(error);
+    document.body.textContent = 'Could not load, please reload.';
+  });
+</script>

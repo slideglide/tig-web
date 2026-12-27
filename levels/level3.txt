@@ -1,0 +1,468 @@
+spike 1000
+spike 1300
+spike 1700
+spike 2100
+spike 2500
+spike 2850
+spike 3300
+block 3650
+block 3690
+spike 3690 40
+block 3730
+spike 3730 40
+spike 4050
+spike 4350
+spike 4750
+spike 5150
+spike 5550
+spike 5900
+spike 6350
+block 6650
+pit 6690 6772
+block 6812
+block 6812 40
+spike 6852
+spike 6892
+spike 6932
+spike 7150
+spike 7450
+spike 7800
+spike 8200
+spike 8600
+spike 8950
+spike 9400
+block 9650
+block 9800 40
+spike 9800 80
+spike 9950
+spike 10200
+spike 10500
+spike 10540
+spike 10950
+block 11310
+block 11350
+spike 11350 40
+block 11390
+spike 11390 40
+block 11430
+spike 11800
+spike 12090
+spike 12130
+spike 12270
+spike 12310
+spike 12550
+spike 12950
+spike 12990
+block 14800
+pit 14840 26800
+block 14962 40
+block 15124 80
+block 15286 120
+block 15448 160
+block 15568 120
+block 15730 160
+block 15892 200
+block 15932 200
+block 15972 200
+block 16134 240
+block 16341 200
+block 16523 240
+block 16563 240
+block 16603 240
+spike 16603 280
+block 16643 240
+spike 16643 280
+block 16683 240
+block 16803 200
+block 16965 240
+block 17005 240
+block 17045 240
+spike 17045 280
+block 17085 240
+spike 17085 280
+block 17125 240
+spike 17125 280
+block 17180 240
+block 17235 240
+spike 17235 280
+block 17275 240
+spike 17275 280
+block 17315 240
+spike 17315 280
+block 17370 240
+block 17425 240
+spike 17425 280
+block 17465 240
+spike 17465 280
+block 17505 240
+spike 17505 280
+block 17545 240
+block 17665 200
+block 17827 240
+block 17989 280
+block 18151 320
+block 18271 280
+block 18311 280
+spike 18311 320
+block 18351 280
+spike 18351 320
+block 18391 280
+spike 18391 320
+block 18431 280
+block 18593 320
+block 18755 360
+block 18795 360
+block 18835 360
+spike 18835 400
+block 18875 360
+spike 18875 400
+block 18915 360
+spike 18915 400
+block 18955 360
+block 19117 400
+block 19157 400
+block 19197 400
+spike 19197 440
+block 19237 400
+spike 19237 440
+block 19277 400
+spike 19277 440
+block 19317 400
+block 19479 440
+block 19519 440
+block 19559 440
+spike 19559 480
+block 19599 440
+spike 19599 480
+block 19639 440
+spike 19639 480
+block 19679 440
+block 19841 480
+block 19961 440
+block 20123 480
+block 20330 440
+block 20492 480
+block 20654 520
+block 20816 560
+block 20856 560
+block 20896 560
+block 20936 560
+spike 20936 600
+block 20976 560
+spike 20976 600
+block 21016 560
+block 21056 560
+block 21096 560
+spike 21096 600
+block 21263 520
+block 21425 560
+block 21545 520
+block 21707 560
+block 21827 520
+block 21989 560
+block 22151 600
+block 22271 560
+block 22311 560
+spike 22311 600
+block 22351 560
+spike 22351 600
+block 22391 560
+spike 22391 600
+block 22478 520
+block 22518 520
+spike 22518 560
+block 22558 520
+spike 22558 560
+block 22598 520
+spike 22598 560
+block 22685 480
+block 22725 480
+spike 22725 520
+block 22765 480
+spike 22765 520
+block 22805 480
+spike 22805 520
+block 22860 480
+block 22920 480
+spike 22920 520
+block 22960 480
+spike 22960 520
+block 23000 480
+spike 23000 520
+block 23050 480
+block 23170 440
+block 23332 480
+block 23494 520
+block 23656 560
+block 23818 600
+block 23980 640
+block 24075 640
+spike 24075 680
+block 24170 640
+block 24332 680
+block 24427 680
+spike 24427 720
+block 24522 680
+block 24562 680
+block 24602 680
+block 24642 680
+spike 24642 720
+block 24682 680
+spike 24682 720
+block 24722 680
+spike 24722 720
+block 24762 680
+block 24924 720
+block 25044 680
+block 25084 680
+spike 25084 720
+block 25124 680
+spike 25124 720
+block 25234 680
+block 25354 640
+block 25516 680
+block 25678 720
+block 25798 680
+block 25960 720
+block 26122 760
+block 26284 800
+block 26446 840
+block 26800 680
+block 26840 640
+block 26880 600
+block 26880 640
+block 26880 680
+block 26880 720
+block 26880 760
+block 26880 800
+block 26920 640
+block 26960 680
+block 27900
+pit 27940 33721
+block 28062 40
+block 28224 80
+block 28414 80
+block 28534 40
+block 28696 80
+block 28858 120
+block 29065 80
+block 29227 120
+block 29389 160
+block 29596 120
+block 29758 160
+block 29878 120
+block 30068 120
+block 30108 120
+block 30148 120
+spike 30148 160
+block 30188 120
+spike 30188 160
+block 30228 120
+spike 30228 160
+block 30268 120
+block 30388 80
+block 30550 120
+block 30670 80
+block 30710 80
+spike 30710 120
+block 30750 80
+spike 30750 120
+block 30790 80
+spike 30790 120
+block 30830 80
+block 31020 80
+block 31060 80
+block 31100 80
+block 31140 80
+spike 31140 120
+block 31180 80
+spike 31180 120
+block 31220 80
+block 31260 80
+block 31300 80
+spike 31300 120
+block 31422 120
+block 31462 120
+block 31502 120
+spike 31502 160
+block 31624 160
+block 31664 160
+block 31704 160
+spike 31704 200
+block 31871 120
+block 31966 120
+spike 31966 160
+block 32061 120
+block 32223 160
+block 32385 200
+block 32505 160
+block 32545 160
+spike 32545 200
+block 32585 160
+block 32625 160
+block 32665 160
+block 32705 160
+block 32745 160
+block 32785 160
+spike 32785 200
+block 32825 160
+block 32945 120
+block 33107 160
+block 33314 120
+block 33434 80
+block 33641 40
+block 33761
+spike 33801
+spike 33841
+spike 33881
+spike 33921
+spike 34500
+spike 35000
+spike 35040
+spike 35080
+spike 35190
+spike 35230
+spike 35270
+spike 35380
+spike 35420
+spike 35460
+spike 35570
+spike 35610
+spike 35650
+spike 35760
+spike 35800
+spike 35840
+spike 35950
+spike 35990
+spike 36030
+spike 36140
+spike 36180
+spike 36220
+spike 36330
+spike 36370
+spike 36410
+spike 36620
+spike 36660
+spike 36700
+spike 36910
+spike 36950
+spike 36990
+spike 37200
+spike 37240
+spike 37280
+spike 37490
+spike 37530
+spike 37570
+spike 37780
+spike 37820
+spike 37860
+block 38300 40
+spike 38300 80
+block 38340 40
+block 38380 40
+block 38420 40
+block 38460 40
+block 38500 40
+block 38540 40
+block 38580 40
+block 38620 40
+block 38660 40
+block 38700 40
+block 38740 40
+block 38770 80
+block 38810 120
+spike 38850
+block 38850 160
+block 38890
+block 38890 160
+block 38930
+block 38930 160
+block 38970
+block 38970 120
+block 39010
+block 39010 80
+block 39050
+block 39050 120
+block 39090
+block 39090 160
+block 39130
+spike 39130 40
+block 39130 160
+block 39170
+block 39170 160
+block 39210
+block 39210 160
+block 39250
+block 39250 160
+block 39290
+block 39290 120
+block 39330 80
+block 39370 80
+block 39410 80
+block 39450 40
+block 39490 40
+block 39530 40
+spike 39840
+spike 40040
+spike 40080
+spike 40280
+spike 40320
+spike 40360
+spike 40560
+spike 40600
+spike 40800
+pit 41370 50000
+block 41330
+block 41492 40
+block 41654 80
+block 41816 120
+block 41978 160
+block 42140 200
+block 42302 240
+block 42464 280
+block 42626 320
+block 42788 360
+block 42950 400
+block 43112 440
+block 43274 480
+block 43436 520
+block 43598 560
+block 43760 600
+block 43922 640
+block 44084 680
+block 44246 720
+block 44408 760
+block 44570 800
+block 44732 840
+block 44894 880
+block 45056 920
+block 45218 960
+block 45380 1000
+block 45542 1040
+block 45704 1080
+block 45866 1120
+block 46028 1160
+block 46190 1200
+block 46352 1240
+block 46514 1280
+block 46676 1320
+block 46838 1360
+block 47000 1400
+block 47162 1440
+block 47324 1480
+block 47486 1520
+block 47648 1560
+block 47810 1600
+block 47972 1640
+block 48134 1680
+block 48296 1720
+block 48458 1760
+block 48620 1800
+block 48782 1840
+block 48944 1880
+block 49106 1920
+block 49268 1960
+block 49430 2000
+block 49592 2040
+block 49754 2080
+block 49916 2120
