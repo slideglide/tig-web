@@ -190,11 +190,12 @@ static void draw_medals_page(void)
     sprite("medals", SCREEN_CENTER_X, 169, OPAQUE);
     sprite(pages[subpage - 1].image, pages[subpage - 1].x, 148, OPAQUE);
 
-    int leftMedal = 2 * subpage - 1;
+    int leftMedal = subpage == 1 ? 2 : subpage == 2 ? 1 : 2 * subpage - 1;
+    int rightMedal = subpage == 1 ? 3 : 2 * subpage;
     if (!saved.medals[leftMedal])
         sprite("medallock", 151, 146, OPAQUE);
 
-    if (!saved.medals[leftMedal + 1])
+    if (!saved.medals[rightMedal])
         sprite("medallock", 333, 146, OPAQUE);
 
     previous_page_button(162, 66, MEDAL_PAGES);
