@@ -345,8 +345,19 @@ static int collide_pits(void)
             continue;
 
         Box surface = {pit->x - 15, pit->y - (world.antiGravity ? 9.5f : 7.5f), 30, 16};
-        if (overlap(body, surface))
-            died = 1;
+        if (!overlap(body, surface))
+            continue;
+
+        if (is_first_level()) {
+            if (world.distance > 2999)
+                saved.shownSpikeHint = saved.shownBlockHint = 1;
+            else if (++saved.firstBlockHits > 2 && !saved.shownBlockHint && !hint_is_visible()) {
+                show_hint("hintblocks");
+                saved.shownBlockHint = 1;
+            }
+        }
+
+        died = 1;
     }
 
     return died;
