@@ -4,6 +4,7 @@ const SAVE_KEY = 'tig-save';
 
 const canvas = document.querySelector('canvas');
 const context = canvas.getContext('2d');
+const repoLink = document.querySelector('a');
 
 let game;
 let scale, left, top;
@@ -228,5 +229,8 @@ requestAnimationFrame(function loop(now) {
     if (visible) context.clearRect(0, 0, canvas.width, canvas.height);
     game.frame(visible);
   }
+  const linkAlpha = game.link_alpha();
+  repoLink.hidden = !linkAlpha;
+  repoLink.style.opacity = linkAlpha / 255;
   requestAnimationFrame(loop);
 });

@@ -203,5 +203,6 @@ void play_music(int track, int loop);
 void menu_open_main(void);
 void menu_update(void);
 void menu_draw(void);
+int menu_on_main_page(void);
 
 #endif

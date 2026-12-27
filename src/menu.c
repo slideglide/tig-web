@@ -40,6 +40,11 @@ void menu_open_main(void)
     play_music(MUSIC_MENU, 1);
 }
 
+int menu_on_main_page(void)
+{
+    return screen == SCREEN_MENU && page == PAGE_MAIN;
+}
+
 static void scroll_level_list(void)
 {
     static int stillFrames;

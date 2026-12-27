@@ -164,6 +164,14 @@ void TO_JS(frame)(int visible)
     pointer.released = 0;
 }
 
+int TO_JS(link_alpha)(void)
+{
+    if (!menu_on_main_page())
+        return 0;
+
+    return fadeDirection ? OPAQUE - fadeAlpha : OPAQUE;
+}
+
 void TO_JS(set_view)(float marginX, float marginY)
 {
     viewMarginX = marginX;
