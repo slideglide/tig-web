@@ -221,7 +221,8 @@ let previousTime = performance.now();
 let framesOwed = 0;
 requestAnimationFrame(function loop(now) {
   let elapsed = (now - previousTime) * SIMULATION_FPS / 1000;
-  if (Math.abs(elapsed - Math.round(elapsed)) < 0.1) elapsed = Math.round(elapsed);
+  const whole = Math.round(elapsed);
+  if (whole && Math.abs(elapsed - whole) < 0.1) elapsed = whole;
   framesOwed += elapsed;
   framesOwed = Math.min(framesOwed, MAX_CATCH_UP_FRAMES);
   previousTime = now;
