@@ -34,6 +34,7 @@ await document.fonts.load('26px akashi');
 
 const loadAudio = file => Object.assign(new Audio(`assets/${file}`), { preload: 'auto' });
 if (navigator.audioSession) navigator.audioSession.type = 'playback';
+for (const action of ['play', 'pause', 'stop']) navigator.mediaSession?.setActionHandler(action, () => {});
 const audioContext = new AudioContext();
 const sounds = await Promise.all(['boop.wav', 'explosion.wav', 'fireworks.mp3', 'medal.mp3']
   .map(async file => audioContext.decodeAudioData(await (await fetch(`assets/${file}`)).arrayBuffer())));
@@ -224,10 +225,12 @@ requestAnimationFrame(function loop(now) {
   framesOwed += elapsed;
   framesOwed = Math.min(framesOwed, MAX_CATCH_UP_FRAMES);
   previousTime = now;
-  for (; framesOwed >= 1; framesOwed--) {
-    const visible = framesOwed < 2;
-    if (visible) context.clearRect(0, 0, canvas.width, canvas.height);
-    game.frame(visible);
+  const stepped = framesOwed >= 1;
+  for (; framesOwed >= 1; framesOwed--) game.update();
+  const unlocked = game.unlocked_fps();
+  if (stepped || unlocked) {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    game.render(unlocked ? 1 - framesOwed : 0);
   }
   const linkAlpha = game.link_alpha();
   repoLink.hidden = !linkAlpha;

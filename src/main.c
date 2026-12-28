@@ -12,6 +12,7 @@ static int levelMusicPending;
 
 Pointer pointer;
 float viewMarginX, viewMarginY;
+float renderBehind;
 int jumpRequested;
 float musicVolume;
 static int jumpHeld;
@@ -97,8 +98,16 @@ static void update_fade(void)
     }
 }
 
-static void update(void)
+static int splashFrames;
+
+void TO_JS(update)(void)
 {
+    run_snapshot();
+    menu_snapshot();
+
+    if (screen == SCREEN_SPLASH && !fadeDirection)
+        splashFrames++;
+
     popups_update();
     input_update();
 
@@ -119,15 +128,13 @@ static void update(void)
 
 static void splash_draw(void)
 {
-    static int framesShown;
-
     draw("Default", SCREEN_CENTER_X, SCREEN_CENTER_Y, OPAQUE, -90, 1, 1);
 
-    if (!fadeDirection && (++framesShown >= SPLASH_FRAMES || pointer.released))
+    if (!fadeDirection && (splashFrames >= SPLASH_FRAMES || pointer.released))
         change_screen(SCREEN_MENU);
 }
 
-static void render(void)
+static void draw_screen(void)
 {
     switch (screen) {
     case SCREEN_SPLASH:
@@ -153,15 +160,16 @@ void TO_JS(init)(unsigned seed)
     musicVolume = 1;
 }
 
-void TO_JS(frame)(int visible)
+void TO_JS(render)(float behind)
 {
-    update();
-
-    if (!visible)
-        return;
-
-    render();
+    renderBehind = behind;
+    draw_screen();
     pointer.released = 0;
+}
+
+int TO_JS(unlocked_fps)(void)
+{
+    return saved.unlockedFps;
 }
 
 int TO_JS(link_alpha)(void)

@@ -14,6 +14,10 @@ flag
 flagbutton
 flagbuttonpressed
 floor
+fpsoffbutton
+fpsoffbuttonpressed
+fpsonbutton
+fpsonbuttonpressed
 hintblocks
 hintspikes
 howtoplayheader

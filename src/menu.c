@@ -21,6 +21,7 @@ enum Page {
 static int page;
 static int subpage;
 static float scrollX, momentum;
+static float previousScrollX;
 
 static void open_page(int newPage)
 {
@@ -75,6 +76,11 @@ static void scroll_level_list(void)
         momentum = 0;
 }
 
+void menu_snapshot(void)
+{
+    previousScrollX = scrollX;
+}
+
 void menu_update(void)
 {
     if (page == PAGE_LEVELS)
@@ -114,8 +120,10 @@ static void draw_level_list(void)
     int xboxUnlocked =
         saved.practiceProgress[SLOT_LEVEL1] == 100 || saved.normalProgress[SLOT_LEVEL1] == 100;
 
+    float drawnX = scrollX + (previousScrollX - scrollX) * renderBehind;
+
     for (int slot = 0; slot < SLOT_COUNT; slot++) {
-        float x = scrollX + LEVEL_BUTTON_SPACING * slot;
+        float x = drawnX + LEVEL_BUTTON_SPACING * slot;
         int swiping = fabsf(pointer.x - pointer.startX) > 12;
         int locked = slot == SLOT_XBOX && !xboxUnlocked;
         int touched =
@@ -133,7 +141,7 @@ static void draw_level_list(void)
     }
 
     if (!xboxUnlocked)
-        sprite("menustartxboxlocked", scrollX + 203, 151, OPAQUE);
+        sprite("menustartxboxlocked", drawnX + 203, 151, OPAQUE);
 
     sprite("menustartfade", SCREEN_CENTER_X, 151, OPAQUE);
 }
@@ -155,6 +163,14 @@ static void draw_main_page(void)
             open_page(buttons[i].page);
             break;
         }
+
+    int unlocked = saved.unlockedFps;
+
+    if (boop_button(unlocked ? "fpsonbutton" : "fpsoffbutton",
+                    unlocked ? "fpsonbuttonpressed" : "fpsoffbuttonpressed", SCREEN_CENTER_X, 40)) {
+        saved.unlockedFps = !unlocked;
+        save();
+    }
 }
 
 static void draw_how_to_play_page(void)

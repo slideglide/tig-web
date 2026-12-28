@@ -404,33 +404,58 @@ void run_update(void)
         die();
 }
 
-static void draw_objects(const ObjectList *list, const char *image)
+static struct {
+    int distance, cameraRaised;
+    float floorY, playerY, rotation;
+} before;
+
+void run_snapshot(void)
+{
+    before.distance = world.distance;
+    before.cameraRaised = world.cameraRaised;
+    before.floorY = world.floorY;
+    before.playerY = playerDrawY;
+    before.rotation = world.rotation;
+}
+
+static void draw_objects(const ObjectList *list, const char *image, float dx, float dy)
 {
     for (int i = 0; i < list->count; i++) {
         const Object *object = &list->items[i];
 
-        draw(image, object->x, object->y, object->alpha, 0, 1, object->upsideDown ? -1 : 1);
+        draw(image, object->x + dx, object->y + dy, object->alpha, 0, 1, object->upsideDown ? -1 : 1);
     }
 }
 
 static void draw_level(void)
 {
+    float behind = world.distance - before.distance == SCROLL_SPEED ? renderBehind : 0;
+    float dx = SCROLL_SPEED * behind;
+    float floorDy = (before.floorY - world.floorY) * behind;
+    int cameraMoves = !world.antiGravity && (world.cameraRaised || before.cameraRaised);
+    float dy = cameraMoves ? floorDy : 0;
+    float playerY = playerDrawY + (before.playerY - playerDrawY) * behind;
+    float rotation = world.rotation;
+
+    if (rotation > before.rotation)
+        rotation += (before.rotation - rotation) * behind;
+
     sprite(world.background, SCREEN_CENTER_X, SCREEN_CENTER_Y, OPAQUE);
 
     if (world.fadingBackground)
         sprite(world.fadingBackground, SCREEN_CENTER_X, SCREEN_CENTER_Y, world.fadingAlpha);
 
-    sprite("floor", SCREEN_CENTER_X, world.floorY, OPAQUE);
+    sprite("floor", SCREEN_CENTER_X, world.floorY + floorDy, OPAQUE);
 
     if (!run.exploding)
-        draw("player", PLAYER_X, playerDrawY, OPAQUE, world.rotation, 1, 1);
+        draw("player", PLAYER_X, playerY, OPAQUE, rotation, 1, 1);
 
-    draw_objects(&world.blocks, "block");
-    draw_objects(&world.spikes, "spike");
-    draw_objects(&world.pits, "pit");
+    draw_objects(&world.blocks, "block", dx, dy);
+    draw_objects(&world.spikes, "spike", dx, dy);
+    draw_objects(&world.pits, "pit", dx, dy);
 
     for (int i = 0; i < flagCount; i++)
-        sprite("flag", flags[i].x, flags[i].y, flags[i].alpha);
+        sprite("flag", flags[i].x + dx, flags[i].y + dy, flags[i].alpha);
 
     debris_draw();
 }

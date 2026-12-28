@@ -43,6 +43,7 @@ void FROM_JS(save)(void);
 #define OPAQUE 255
 
 extern float viewMarginX, viewMarginY;
+extern float renderBehind;
 #define MENU_BUTTON_X (38 - viewMarginX)
 #define MENU_BUTTON_Y (295 + viewMarginY)
 #define FLAG_BUTTON_X 210
@@ -119,6 +120,7 @@ typedef struct {
     int totalJumps, totalAttempts;
     int shownSpikeHint, shownBlockHint;
     int firstSpikeHits, firstBlockHits;
+    int unlockedFps;
 } SaveData;
 
 extern SaveData saved;
@@ -136,6 +138,7 @@ void draw_hud(void);
 void draw_pause_menu(void);
 void run_start(int slot);
 void run_update(void);
+void run_snapshot(void);
 void run_draw(void);
 void run_set_paused(int paused);
 void run_place_flag(void);
@@ -202,6 +205,7 @@ void play_music(int track, int loop);
 
 void menu_open_main(void);
 void menu_update(void);
+void menu_snapshot(void);
 void menu_draw(void);
 int menu_on_main_page(void);
 
